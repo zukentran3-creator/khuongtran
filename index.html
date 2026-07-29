@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,700;1,400&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #1E241F; color: #E7DCC4; font-family: "Zilla Slab", Georgia, serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: #E8952E; text-decoration: none; border-bottom: 1px solid rgba(232,149,46,.45); }
+  a:hover { color: #F4B45F; border-bottom-color: #F4B45F; }
+  ::selection { background: #E8952E; color: #1E241F; }
+  @keyframes grainShift { 0%{transform:translate3d(0,0,0)} 25%{transform:translate3d(-2%,1%,0)} 50%{transform:translate3d(1%,-2%,0)} 75%{transform:translate3d(-1%,-1%,0)} 100%{transform:translate3d(0,0,0)} }
+  @keyframes leakDrift { 0%{opacity:.26;transform:translate3d(-4%,2%,0) scale(1.1)} 50%{opacity:.5;transform:translate3d(4%,-3%,0) scale(1.25)} 100%{opacity:.26;transform:translate3d(-4%,2%,0) scale(1.1)} }
+  @keyframes hintBob { 0%,100%{transform:translateY(0);opacity:.5} 50%{transform:translateY(7px);opacity:1} }
+</style>
+</helmet>
+
+<div style="position: relative; background: #1E241F;">
+
+<div style="position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #1E241F;">
+  <video data-clip="0" data-live="1" src="https://d8j0ntlcm91z4.cloudfront.net/user_3FSoAXcn5sTr1IBs9V43ucGTcdw/hf_20260729_081935_73ab6567-889e-4407-b441-7f76b2497fc4.mp4" poster="media/portrait.jpeg" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .3s linear;"></video>
+  <video data-clip="1" src="media/clip2.mp4" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s linear;"></video>
+  <video data-clip="2" src="media/clip3.mp4" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s linear;"></video>
+  <div style="position: absolute; inset: 0; background: radial-gradient(120% 90% at 18% 12%, rgba(232,149,46,.10) 0%, rgba(30,36,31,.44) 45%, rgba(30,36,31,.88) 100%);"></div>
+  <div style="position: absolute; left: -10%; top: -8%; width: 60%; height: 60%; background: radial-gradient(closest-side, rgba(232,149,46,.5), rgba(232,149,46,0) 70%); mix-blend-mode: screen; animation: leakDrift 19s ease-in-out infinite; pointer-events: none;"></div>
+  <div data-grain="1" style="position: absolute; inset: -60px; opacity: .3; pointer-events: none; mix-blend-mode: overlay; animation: grainShift 1.1s steps(3) infinite; background-size: 160px 160px;"></div>
+</div>
+
+<div style="position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; background: rgba(231,220,196,.12);">
+  <div data-bar="1" style="height: 100%; width: 0%; background: #E8952E;"></div>
+</div>
+
+<div data-brand="1" style="position: fixed; top: 26px; left: 34px; z-index: 30; display: flex; align-items: center; gap: 12px;">
+  <div style="width: 26px; height: 26px; border: 2px solid #E8952E; display: grid; place-items: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: #E8952E;">M</div>
+  <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .28em; font-size: 12px; color: rgba(231,220,196,.72);">Hồ sơ · 2026</div>
+</div>
+
+<div style="position: fixed; right: 30px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; gap: 14px; align-items: flex-end;">
+  <a href="#s1" data-dot="0" style="display: flex; align-items: center; gap: 10px; border: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: rgba(231,220,196,.5);"><span>Mở đầu</span><span data-tick="1" style="width: 22px; height: 2px; background: rgba(231,220,196,.35); display: block;"></span></a>
+  <a href="#s2" data-dot="1" style="display: flex; align-items: center; gap: 10px; border: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: rgba(231,220,196,.5);"><span>Danh tính</span><span data-tick="1" style="width: 22px; height: 2px; background: rgba(231,220,196,.35); display: block;"></span></a>
+  <a href="#s3" data-dot="2" style="display: flex; align-items: center; gap: 10px; border: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: rgba(231,220,196,.5);"><span>Kinh nghiệm</span><span data-tick="1" style="width: 22px; height: 2px; background: rgba(231,220,196,.35); display: block;"></span></a>
+  <a href="#s4" data-dot="3" style="display: flex; align-items: center; gap: 10px; border: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: rgba(231,220,196,.5);"><span>Kỹ năng</span><span data-tick="1" style="width: 22px; height: 2px; background: rgba(231,220,196,.35); display: block;"></span></a>
+  <a href="#s6" data-dot="5" style="display: flex; align-items: center; gap: 10px; border: 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: rgba(231,220,196,.5);"><span>Liên hệ</span><span data-tick="1" style="width: 22px; height: 2px; background: rgba(231,220,196,.35); display: block;"></span></a>
+</div>
+
+<div style="position: relative; z-index: 10; perspective: 2800px; perspective-origin: 50% 50%; transform-style: preserve-3d;">
+
+<div data-zone="0" style="position: relative; transform-style: preserve-3d;">
+  <section id="s1" data-screen-label="01 Hero" style="min-height: 100vh; display: grid; align-content: center; padding: 128px 8vw 64px; box-sizing: border-box; transform-style: preserve-3d;">
+    <div data-par="0.10" style="display: flex; align-items: center; gap: 16px; margin-bottom: 26px; transform: translateZ(24px);">
+      <span style="width: 54px; height: 2px; background: #E8952E; display: block;"></span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .34em; font-size: 13px; color: #E8952E;">Producer · Editor · Photographer</span>
+    </div>
+    <h1 data-par="0.18" style="margin: 0; font-size: clamp(44px, 8.5vw, 148px); line-height: .9; font-weight: 700; letter-spacing: -.025em; color: #E7DCC4; text-wrap: balance; transform: translateZ(40px); text-shadow: 0 18px 60px rgba(0,0,0,.45); font-family: Verdana">Nguyên Khương&nbsp;<br><span style="color: rgb(232, 149, 46); font-style: italic; font-weight: 400;">làm phim &amp; hậu kỳ</span></h1>
+    <div data-par="0.06" data-hero-meta="1" style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: baseline; transform: translateZ(18px); font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: 15px;">
+      <div style="color: rgba(231,220,196,.85);">TP. Hồ Chí Minh</div>
+      <div style="color: rgba(231,220,196,.55);">6 năm sản xuất nội dung</div>
+      <div style="color: rgba(231,220,196,.55);">120+ dự án đã bàn giao</div>
+    </div>
+    <div style="margin-top: 40px; display: flex; align-items: center; gap: 14px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .26em; font-size: 12px; color: rgba(231,220,196,.6); animation: hintBob 2.6s ease-in-out infinite;">
+      <span>Cuộn để xem</span>
+      <span style="display: block; width: 1px; height: 26px; background: linear-gradient(#E8952E, rgba(232,149,46,0));"></span>
+    </div>
+  </section>
+
+  <section id="s2" data-screen-label="02 Danh tính" style="min-height: 60vh; padding: 60px 8vw 120px; box-sizing: border-box; display: grid; grid-template-columns: minmax(260px, .85fr) minmax(320px, 1.3fr); gap: 6vw; align-items: center; transform-style: preserve-3d;">
+    <div data-par="0.22" data-spin="12" data-tilt="6" data-pop="120" style="transform-origin: 50% 50%; will-change: transform; position: relative; transform: translateZ(60px) rotate(-2.2deg);">
+      <div style="position: absolute; inset: -14px -14px -46px; background: #E7DCC4; box-shadow: 0 30px 70px rgba(0,0,0,.5);"></div>
+      <div style="position: absolute; top: -30px; left: 30%; width: 118px; height: 30px; background: rgba(219,199,158,.9); transform: rotate(-4deg); box-shadow: 0 6px 14px rgba(0,0,0,.28); z-index: 2;"></div>
+      <img src="media/portrait.jpeg" alt="Chân dung" style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; filter: sepia(.2) saturate(.85) contrast(1.06);">
+      <div style="position: relative; padding: 12px 2px 0; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: #4A5D4E;">Hình 01 — trên nóc nhà, 2025</div>
+    </div>
+    <div data-par="0.08" style="transform: translateZ(50px);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3em; font-size: 13px; color: #E8952E; margin-bottom: 22px;">Giới thiệu</div>
+      <p style="margin: 0 0 24px; font-size: clamp(20px, 2vw, 27px); line-height: 1.5; color: #E7DCC4; text-wrap: pretty; max-width: 34em;">Tôi làm nội dung hình ảnh từ khâu brief đến bản xuất cuối: lên kịch bản, quay, dựng, màu, và giao đúng định dạng cho từng kênh. Mạnh nhất ở những dự án gọn người nhưng cần ra nhiều đầu ra.</p>
+      <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: #E8952E; text-wrap: pretty; max-width: 34em; border-left: 3px solid #E8952E; padding-left: 20px;">Chủ động đưa công cụ AI vào quy trình sản xuất để rút ngắn thời gian hậu kỳ và tăng số lượng đầu ra mà vẫn giữ chất lượng.</p>
+    </div>
+  </section>
+</div>
+
+<div data-zone="1" style="position: relative; transform-style: preserve-3d;">
+  <section id="s3" data-screen-label="03 Kinh nghiệm" style="min-height: 130vh; padding: 110px 8vw; box-sizing: border-box; transform-style: preserve-3d;">
+    <div data-par="0.12" style="display: flex; align-items: baseline; gap: 22px; margin-bottom: 56px; transform: translateZ(80px);">
+      <h2 style="margin: 0; font-size: clamp(38px, 5.5vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -.02em; color: #E7DCC4;">Kinh nghiệm</h2>
+      <span style="flex: 1; height: 2px; background: rgba(231,220,196,.2); display: block;"></span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .24em; font-size: 13px; color: rgba(231,220,196,.55); white-space: nowrap;">2020 — nay</span>
+    </div>
+    <div style="display: grid; gap: 24px; transform-style: preserve-3d;">
+      <article data-par="0.05" data-tilt="9" data-pop="120" data-fade="0.5" style="transform-origin: 50% 50%; will-change: transform, opacity; display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 34px; background: rgba(74,93,78,.42); backdrop-filter: blur(3px); border-left: 3px solid #E8952E; transform: translateZ(40px);">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: #E8952E;">2023 — nay</div>
+        <div>
+          <h3 style="margin: 0 0 6px; font-size: 27px; font-weight: 700; color: #E7DCC4;">Video Producer &amp; Editor</h3>
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 14px; color: rgba(231,220,196,.6); margin-bottom: 16px;">Freelance · F&amp;B, thời trang, giáo dục</div>
+          <ul style="margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 18px; line-height: 1.55; color: rgba(231,220,196,.88);">
+            <li>Phụ trách toàn bộ chuỗi sản xuất cho 8–12 chiến dịch mỗi năm, từ kịch bản tới bản xuất cuối.</li>
+            <li>Xây bộ khung dựng và preset màu dùng lại, giảm thời gian bàn giao trung bình từ 5 ngày xuống 3 ngày.</li>
+            <li>Xuất song song 16:9, 1:1 và 9:16 cho từng kênh trong cùng một lần dựng.</li>
+          </ul>
+        </div>
+      </article>
+      <article data-par="0.05" data-tilt="9" data-pop="120" data-fade="0.5" style="transform-origin: 50% 50%; will-change: transform, opacity; display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 34px; background: rgba(74,93,78,.42); backdrop-filter: blur(3px); border-left: 3px solid rgba(232,149,46,.45); transform: translateZ(20px);">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: #E8952E;">2021 — 2023</div>
+        <div>
+          <h3 style="margin: 0 0 6px; font-size: 27px; font-weight: 700; color: #E7DCC4;">Hậu kỳ &amp; Motion</h3>
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 14px; color: rgba(231,220,196,.6); margin-bottom: 16px;">Agency sản xuất nội dung số</div>
+          <ul style="margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 18px; line-height: 1.55; color: rgba(231,220,196,.88);">
+            <li>Dựng và hoàn thiện hơn 300 video ngắn cho mạng xã hội.</li>
+            <li>Chuẩn hoá quy trình lưu trữ và đặt tên file cho đội 6 người.</li>
+          </ul>
+        </div>
+      </article>
+      <article data-par="0.05" data-tilt="9" data-pop="120" data-fade="0.5" style="transform-origin: 50% 50%; will-change: transform, opacity; display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 34px; background: rgba(74,93,78,.42); backdrop-filter: blur(3px); border-left: 3px solid rgba(232,149,46,.25);">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: #E8952E;">2020 — 2021</div>
+        <div>
+          <h3 style="margin: 0 0 6px; font-size: 27px; font-weight: 700; color: #E7DCC4;">Trợ lý sản xuất</h3>
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 14px; color: rgba(231,220,196,.6); margin-bottom: 16px;">Studio ảnh thương mại</div>
+          <ul style="margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 18px; line-height: 1.55; color: rgba(231,220,196,.88);">
+            <li>Set-up ánh sáng studio, quản lý thiết bị và file gốc cho 4–6 buổi chụp mỗi tuần.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="s4" data-screen-label="04 Kỹ năng" style="min-height: 140vh; padding: 100px 8vw 120px; box-sizing: border-box; transform-style: preserve-3d;">
+    <div data-par="0.12" style="display: flex; align-items: baseline; gap: 22px; margin-bottom: 50px; transform: translateZ(80px);">
+      <h2 style="margin: 0; font-size: clamp(38px, 5.5vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -.02em; color: #E7DCC4;">Kỹ năng</h2>
+      <span style="flex: 1; height: 2px; background: rgba(231,220,196,.2); display: block;"></span>
+    </div>
+
+    <div data-par="0.06" data-tilt="8" data-pop="140" data-fade="0.5" style="transform-origin: 50% 50%; will-change: transform, opacity; transform: translateZ(30px); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px; background: rgba(231,220,196,.16); border: 1px solid rgba(231,220,196,.16);">
+      <div style="background: rgba(30,36,31,.72); padding: 24px 26px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #E8952E; margin-bottom: 12px;">Dựng &amp; hậu kỳ</div>
+        <div style="font-size: 19px; line-height: 1.6; color: rgba(231,220,196,.9);">Premiere Pro · After Effects · DaVinci Resolve · Audition</div>
+      </div>
+      <div style="background: rgba(30,36,31,.72); padding: 24px 26px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #E8952E; margin-bottom: 12px;">Hình ảnh</div>
+        <div style="font-size: 19px; line-height: 1.6; color: rgba(231,220,196,.9);">Photoshop · Lightroom · Capture One</div>
+      </div>
+      <div style="background: rgba(30,36,31,.72); padding: 24px 26px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #E8952E; margin-bottom: 12px;">Quay &amp; ánh sáng</div>
+        <div style="font-size: 19px; line-height: 1.6; color: rgba(231,220,196,.9);">Sony A7 · gimbal · đèn LED studio · thu tiếng hiện trường</div>
+      </div>
+      <div style="background: rgba(30,36,31,.72); padding: 24px 26px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #E8952E; margin-bottom: 12px;">Quy trình</div>
+        <div style="font-size: 19px; line-height: 1.6; color: rgba(231,220,196,.9);">Notion · Frame.io · Google Drive · lịch sản xuất</div>
+      </div>
+    </div>
+
+    <div data-par="0.14" data-ai="1" data-tilt="7" data-pop="180" data-fade="0.45" style="transform-origin: 50% 50%; will-change: transform, opacity; margin-top: 56px; transform: translateZ(60px); position: relative; background: #E7DCC4; color: #1E241F; padding: 46px 48px 48px; box-shadow: 0 40px 90px rgba(0,0,0,.55); rotate: -.5deg;">
+      <div style="position: absolute; top: -22px; left: 42px; width: 150px; height: 34px; background: rgba(219,199,158,.95); rotate: -3deg; box-shadow: 0 8px 16px rgba(0,0,0,.25);"></div>
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+        <span style="width: 40px; height: 3px; background: #E8952E; display: block;"></span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .28em; font-size: 12px; color: #4A5D4E;">Điểm mạnh nổi bật</span>
+      </div>
+      <h3 style="margin: 0 0 10px; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -.015em; color: #1E241F;">Ứng dụng AI trong sản xuất</h3>
+      <p style="margin: 0 0 30px; font-size: 20px; line-height: 1.55; color: #4A5D4E; max-width: 40em;">Rút ngắn thời gian retouch mỗi bộ ảnh khoảng <strong style="color: #C2701A; font-size: 26px;">40%</strong> và tăng số bản cắt cho từng kênh mà không thêm người.</p>
+      <div style="display: grid; gap: 2px; background: rgba(30,36,31,.18);">
+        <div data-airow="1" style="background: #E7DCC4; padding: 20px 0 20px 0; display: grid; grid-template-columns: 190px 1fr; gap: 28px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; font-weight: 600; color: #E8952E;">Hậu kỳ ảnh</div>
+          <div style="font-size: 19px; line-height: 1.55; color: #22291F;">Photoshop Generative Fill / Firefly — mở rộng khung hình, xoá vật thể thừa, ghép nền sản phẩm; rút ngắn thời gian retouch mỗi bộ ảnh khoảng 40%.</div>
+        </div>
+        <div data-airow="1" style="background: #E7DCC4; padding: 20px 0; display: grid; grid-template-columns: 190px 1fr; gap: 28px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; font-weight: 600; color: #E8952E;">Dựng video</div>
+          <div style="font-size: 19px; line-height: 1.55; color: #22291F;">Premiere Pro AI (Text-Based Editing, Enhance Speech, Auto Reframe) — cắt thô theo transcript, làm sạch tiếng thu hiện trường, xuất nhanh bản 9:16 từ bản 16:9.</div>
+        </div>
+        <div data-airow="1" style="background: #E7DCC4; padding: 20px 0; display: grid; grid-template-columns: 190px 1fr; gap: 28px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; font-weight: 600; color: #E8952E;">Sinh hình ảnh &amp; video</div>
+          <div style="font-size: 19px; line-height: 1.55; color: #22291F;">Midjourney, Seedance / Higgsfield — dựng concept board và B-roll nền trước khi quay, chốt hướng hình với khách hàng ngay từ khâu brief.</div>
+        </div>
+        <div data-airow="1" style="background: #E7DCC4; padding: 20px 0; display: grid; grid-template-columns: 190px 1fr; gap: 28px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; font-weight: 600; color: #E8952E;">Âm thanh</div>
+          <div style="font-size: 19px; line-height: 1.55; color: #22291F;">Tách stem, khử ồn, làm sạch thoại bằng công cụ AI.</div>
+        </div>
+        <div data-airow="1" style="background: #E7DCC4; padding: 20px 0 0; display: grid; grid-template-columns: 190px 1fr; gap: 28px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; font-weight: 600; color: #E8952E;">Nội dung</div>
+          <div style="font-size: 19px; line-height: 1.55; color: #22291F;">Dùng LLM để lên outline kịch bản, viết caption và biến thể content theo từng kênh.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div data-zone="2" style="position: relative; transform-style: preserve-3d;">
+  <section id="s6" data-screen-label="06 Liên hệ" style="min-height: 80vh; padding: 110px 8vw 130px; box-sizing: border-box; display: grid; align-content: center; transform-style: preserve-3d;">
+    <div data-par="0.16" data-tilt="8" data-pop="150" data-fade="0.4" style="transform-origin: 50% 50%; will-change: transform, opacity; transform: translateZ(50px);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3em; font-size: 13px; color: #E8952E; margin-bottom: 22px;">Liên hệ</div>
+      <h2 style="margin: 0 0 40px; font-size: clamp(34px, 5vw, 76px); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; color: #E7DCC4; max-width: 22em; text-wrap: balance;">Gửi brief, tôi trả lời trong <span style="color: #E8952E; font-style: italic; font-weight: 400;">24 giờ</span>.</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: center;">
+        
+        
+        <a href="#s1" style="font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: 13px; border: 1px solid #E8952E; padding: 14px 24px; color: #E8952E;">Về đầu trang</a>
+      </div>
+      <div style="margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(231,220,196,.18); display: flex; flex-wrap: wrap; gap: 12px 30px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: rgba(231,220,196,.45);">
+        <span>Hồ sơ cuộn · ba clip liền mạch</span>
+        <span>720p · 24fps · 16:9</span>
+        <span>Cập nhật 2026</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E8952E&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#E8952E&quot;,&quot;#C2701A&quot;,&quot;#D8452B&quot;,&quot;#4A5D4E&quot;],&quot;section&quot;:&quot;Nhìn&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:0.7,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Nhìn&quot;},&quot;parallax&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Chuyển động&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = document;
+    this.vids = Array.from(root.querySelectorAll('[data-clip]'));
+    this.vids.forEach(v => {
+      v.muted = true; v.defaultMuted = true; v.volume = 0; v.setAttribute('muted', ''); v.playsInline = true;
+      if (v.hasAttribute('data-live')) { v.loop = true; v.autoplay = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else { v.loop = false; v.autoplay = false; try { v.pause(); } catch (e) {} }
+    });
+    this.zones = Array.from(root.querySelectorAll('[data-zone]'));
+    this.pars = Array.from(root.querySelectorAll('[data-par],[data-tilt],[data-spin],[data-pop]')).map(el => ({
+      el,
+      k: parseFloat(el.getAttribute('data-par')) || 0,
+      tilt: parseFloat(el.getAttribute('data-tilt')) || 0,
+      spin: parseFloat(el.getAttribute('data-spin')) || 0,
+      pop: parseFloat(el.getAttribute('data-pop')) || 0,
+      fade: parseFloat(el.getAttribute('data-fade')) || 0,
+      base: (el.style.transform || '').replace(/translateY\([^)]*\)/g, '')
+    }));
+    this.dots = Array.from(root.querySelectorAll('[data-dot]'));
+    this.bar = root.querySelector('[data-bar]');
+    const grain = root.querySelector('[data-grain]');
+    if (grain) {
+      grain.style.backgroundImage = "url(\"data:image/svg+xml;utf8," +
+        encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/></filter><rect width="160" height="160" filter="url(#n)" opacity="0.6"/></svg>') + "\")";
+      grain.style.opacity = String(this.props.grain ?? 0.3);
+    }
+    if (this.props.accent) this.applyAccent(this.props.accent);
+    this.cur = [0, 0, 0];
+    this.tgt = [0, 0, 0];
+    this.lastOp = [-1, -1, -1];
+    this.parOn = this.props.parallax !== false;
+    this.loop = this.loop.bind(this);
+    this.resize = this.resize.bind(this);
+    window.addEventListener('resize', this.resize, { passive: true });
+    window.addEventListener('scroll', this.loop, { passive: true });
+    this.resize();
+    this.loop();
+    this._timer = setInterval(this.loop, 60);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this._raf);
+    clearInterval(this._timer);
+    window.removeEventListener('scroll', this.loop);
+    window.removeEventListener('resize', this.resize);
+  }
+
+  resize() {
+    const w = window.innerWidth;
+    const phone = w < 700, pad = w >= 700 && w < 1100, narrow = w < 1100;
+    const D = document;
+    const nav = D.querySelector('[data-dot]');
+    if (nav && nav.parentElement) {
+      const n = nav.parentElement;
+      n.style.display = narrow ? 'none' : 'flex';
+      n.style.right = '30px';
+    }
+    D.querySelectorAll('[data-dot] span:first-child').forEach(s => { s.style.fontSize = '11px'; });
+
+    const brand = D.querySelector('[data-brand]');
+    if (brand) { brand.style.left = phone ? '18px' : '34px'; brand.style.top = phone ? '18px' : '26px'; }
+
+    const s2 = D.getElementById('s2');
+    if (s2) {
+      s2.style.gridTemplateColumns = narrow ? '1fr' : 'minmax(260px, .85fr) minmax(320px, 1.3fr)';
+      s2.style.gap = narrow ? '48px' : '6vw';
+      s2.style.justifyItems = narrow ? 'stretch' : 'auto';
+      const photo = s2.firstElementChild;
+      if (photo) { photo.style.maxWidth = narrow ? (phone ? '100%' : '58%') : 'none'; photo.style.margin = narrow ? '0 auto' : '0'; }
+    }
+
+    const secPad = phone ? '96px 6vw 72px' : (pad ? '104px 6vw 88px' : null);
+    ['s1', 's3', 's4', 's6'].forEach(id => {
+      const el = D.getElementById(id);
+      if (!el) return;
+      if (secPad) el.style.padding = secPad;
+      else el.style.removeProperty('padding');
+      if (id === 's3') el.style.minHeight = narrow ? 'auto' : '130vh';
+      if (id === 's4') el.style.minHeight = narrow ? 'auto' : '140vh';
+    });
+    const s2pad = phone ? '32px 6vw 88px' : (pad ? '40px 6vw 96px' : null);
+    if (s2) { if (s2pad) s2.style.padding = s2pad; else s2.style.removeProperty('padding'); }
+
+    D.querySelectorAll('article[data-par]').forEach(a => {
+      a.style.gridTemplateColumns = phone ? '1fr' : '150px 1fr';
+      a.style.gap = phone ? '10px' : '34px';
+      a.style.padding = phone ? '22px 20px' : '30px 34px';
+    });
+
+    const aiCard = D.querySelector('[data-ai]');
+    if (aiCard) aiCard.style.padding = phone ? '40px 22px 34px' : (pad ? '42px 32px 38px' : '46px 48px 48px');
+    D.querySelectorAll('[data-airow]').forEach(r => {
+      r.style.gridTemplateColumns = phone ? '1fr' : '190px 1fr';
+      r.style.gap = phone ? '6px' : '28px';
+    });
+
+    const hero = D.querySelector('[data-hero-meta]');
+    if (hero) hero.style.gap = phone ? '10px 22px' : '14px 34px';
+
+    this.parOn = this.props.parallax !== false && !phone;
+    if (phone) {
+      this.pars.forEach(f => { f.el.style.transform = f.base; f.el.style.opacity = '1'; });
+    }
+  }
+
+  applyAccent(c) {
+    Array.from(document.querySelectorAll('*')).forEach(el => {
+      const s = el.style;
+      if (!s || !s.cssText) return;
+      if (s.cssText.indexOf('#E8952E') > -1 || s.cssText.indexOf('rgb(232, 149, 46)') > -1) {
+        s.cssText = s.cssText.replace(/#E8952E/gi, c).replace(/rgb\(232, 149, 46\)/gi, c);
+      }
+    });
+  }
+
+  loop() {
+    try { this.tick(); }
+    catch (e) { if (!this._warned) { this._warned = true; console.warn('scroll loop error', e); } }
+    cancelAnimationFrame(this._raf);
+    this._raf = requestAnimationFrame(() => { try { this.tick(); } catch (e) {} });
+  }
+
+  tick() {
+    const y = window.pageYOffset;
+    const vh = window.innerHeight;
+    const doc = document.documentElement.scrollHeight - vh;
+    if (this.bar) this.bar.style.width = (doc > 0 ? (y / doc) * 100 : 0).toFixed(2) + '%';
+
+    let active = 0;
+    const lead = vh * 0.45;
+    this.zones.forEach((z, i) => {
+      let top = z.offsetTop, h = z.offsetHeight || 1;
+      if (i === 2) { top -= lead; h += lead; }
+      else if (i === 1) { h -= lead; }
+      const p = Math.min(1, Math.max(0, (y + vh * 0.5 - top) / h));
+      const v = this.vids[i];
+      if (!v) return;
+      if (!v.hasAttribute('data-live') && v.duration && isFinite(v.duration)) this.tgt[i] = p * Math.max(0, v.duration - 0.06);
+      const overlap = Math.min(top + h - y, y + vh - top);
+      const op = Math.min(1, Math.max(0, overlap / (vh * 0.3)));
+      if (Math.abs(op - this.lastOp[i]) > 0.02) { v.style.opacity = op.toFixed(3); this.lastOp[i] = op; }
+      if (op > 0.5) active = i;
+    });
+
+    for (let i = 0; i < this.vids.length; i++) {
+      const v = this.vids[i];
+      if (!v || v.hasAttribute('data-live') || !v.duration || !isFinite(v.duration)) continue;
+      this.cur[i] += (this.tgt[i] - this.cur[i]) * 0.12;
+      if (Math.abs(v.currentTime - this.cur[i]) > 0.02) { try { v.currentTime = this.cur[i]; } catch (e) {} }
+    }
+
+    if (this.parOn) {
+      for (const f of this.pars) {
+        const r = f.el.getBoundingClientRect();
+        const d = r.top + r.height / 2 - vh / 2;
+        const p = Math.max(-1, Math.min(1, d / (vh * 0.8)));
+        let t = f.base;
+        if (f.k) t += ' translateY(' + (d * -f.k).toFixed(1) + 'px)';
+        if (f.tilt) t += ' rotateX(' + (p * f.tilt).toFixed(2) + 'deg)';
+        if (f.spin) t += ' rotateY(' + (p * f.spin).toFixed(2) + 'deg)';
+        if (f.pop) t += ' translateZ(' + (-Math.abs(p) * f.pop).toFixed(1) + 'px)';
+        f.el.style.transform = t;
+        if (f.fade) f.el.style.opacity = Math.max(0, 1 - Math.abs(p) * f.fade).toFixed(3);
+      }
+    }
+
+    const secTops = ['s1', 's2', 's3', 's4', 's6'].map(id => {
+      const el = document.getElementById(id);
+      return el ? el.getBoundingClientRect().top + y : 0;
+    });
+    let cur = 0;
+    for (let i = 0; i < secTops.length; i++) if (y + vh * 0.4 >= secTops[i]) cur = i;
+    if (cur !== this._cur) {
+      this._cur = cur;
+      this.dots.forEach((d, i) => {
+        const on = i === cur;
+        d.style.color = on ? '#E8952E' : 'rgba(231,220,196,.5)';
+        const tick = d.querySelector('[data-tick]');
+        if (tick) { tick.style.background = on ? '#E8952E' : 'rgba(231,220,196,.35)'; tick.style.width = on ? '40px' : '22px'; }
+      });
+    }
+  }
+
+  renderVals() { return {}; }
+}
+
+</script>
+</body>
+</html>
